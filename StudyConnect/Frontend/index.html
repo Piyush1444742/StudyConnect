@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Connect - Register</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="step1-bg">
+
+    <!-- 🔥 BRAND HEADER -->
+    <div class="brand-header">
+        <img src="logo.png" alt="logo" class="logo">
+        <h1>StudyConnect</h1>
+    </div>
+
+    <div class="main-container">
+
+        <!-- STEP 1 -->
+        <div class="form-box" id="step1">
+            <h2>Create Account</h2>
+
+            <input type="text" placeholder="Full Name" id="name" required>
+            <input type="email" placeholder="Email" id="email" required>
+            <input type="text" placeholder="Username" id="username" required>
+            <input type="password" placeholder="Password" id="password" required>
+            <input type="password" placeholder="Confirm Password" id="confirmPassword" required>
+
+            <button onclick="nextStep()">Next</button>
+            <p id="errorStep1"></p>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-box hidden" id="step2">
+            <h2>Academic Details</h2>
+
+            <select id="college" required>
+                <option value="">Select College</option>
+                <option>Trinity College of Engineering and Research</option>
+                <option>Trinity College of Academy</option>
+                <option>KJ College of Engineering</option>
+                <option>Sinhagad College of Engineering</option>
+                <option>COEP Technological University</option>
+                <option>PCCOE College</option>
+            </select>
+
+            <input type="text" placeholder="Course / Branch" id="branch" required>
+
+            <select id="year" required>
+                <option value="">Select Year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+            </select>
+
+            <input type="text" placeholder="Skills (Mandatory)" id="skills" required>
+
+            <textarea placeholder="Bio (optional)" id="bio"></textarea>
+
+            <div class="btn-group">
+                <button onclick="prevStep()" class="secondary">Back</button>
+                <button onclick="submitForm()">Register</button>
+            </div>
+
+            <p id="errorStep2"></p>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

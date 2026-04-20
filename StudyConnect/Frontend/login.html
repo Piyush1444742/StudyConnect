@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - StudyConnect</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+<div class="container">
+
+    <div class="card">
+        <h1>Welcome Back 👋</h1>
+        <p>Login to continue</p>
+
+        <input type="text" id="username" placeholder="Username">
+        <input type="password" id="password" placeholder="Password">
+
+        <button onclick="login()">Login</button>
+
+        <p id="error"></p>
+
+        <span class="link">
+            Don’t have an account? <a href="index.html">Register</a>
+        </span>
+    </div>
+
+</div>
+
+<script>
+function login() {
+    let username = document.getElementById("username").value;
+    let password = document.getElementById("password").value;
+    let error = document.getElementById("error");
+
+    fetch("http://127.0.0.1:8000/api/login/", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.message) {
+            localStorage.setItem("user", JSON.stringify(data));
+            window.location.href = "home.html";
+        } else {
+            error.innerText = data.error;
+        }
+    });
+}
+</script>
+
+</body>
+</html>

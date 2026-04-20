@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    background: #f3f2ef;
+}
+
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 30px;
+    background: white;
+    border-bottom: 1px solid #ddd;
+}
+
+.navbar h2 {
+    color: #0a66c2;
+}
+
+.navbar input {
+    width: 300px;
+    padding: 6px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+
+.nav-icons span {
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+/* MAIN */
+.main {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+    gap: 20px;
+}
+
+/* LEFT */
+.left {
+    width: 250px;
+}
+
+.profile-card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+/* CENTER */
+.center {
+    width: 500px;
+}
+
+/* CREATE POST */
+.create-post {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.create-post input {
+    flex: 1;
+    padding: 8px;
+    border-radius: 20px;
+    border: 1px solid #ccc;
+}
+
+.create-post button {
+    background: #0a66c2;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 20px;
+}
+
+/* POST */
+.post {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.post h4 {
+    color: #0a66c2;
+}
+
+/* RIGHT */
+.right {
+    width: 250px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+}
