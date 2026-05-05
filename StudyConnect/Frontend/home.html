@@ -42,13 +42,6 @@
     <!-- 🔹 CENTER -->
     <div class="center">
 
-        <!-- CREATE POST -->
-        <div class="create-post">
-            <input id="postInput" placeholder="Start a post...">
-            <button onclick="createPost()">Post</button>
-        </div>
-
-        <!-- POSTS -->
         <div id="postsContainer"></div>
 
     </div>
@@ -64,7 +57,28 @@
         </div>
 
     </div>
+    <!-- 🔥 BOTTOM NAVBAR -->
+<div class="bottom-nav">
+    <span onclick="goHome()">🏠</span>
+    <span>🔍</span>
+    <span onclick="focusPost()">➕</span>
+    <span>💬</span>
+    <span>👤</span>
+</div>
+<!-- 🔥 POST MODAL -->
+<div class="modal" id="postModal">
 
+    <div class="modal-content">
+        <h3>Create Post</h3>
+
+        <input id="postInput" placeholder="Write caption...">
+        <input type="file" id="imageInput">
+
+        <button onclick="createPost()">Post</button>
+        <button class="close-btn" onclick="closeModal()">Cancel</button>
+    </div>
+
+</div>
 </div>
 
 <script src="home.js"></script>
