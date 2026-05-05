@@ -1,7 +1,7 @@
 from django.http import JsonResponse
 from django.views.decorators.csrf import csrf_exempt
 import json
-from .models import Student, College
+from .models import Student, College,Post
 
 @csrf_exempt
 def register_user(request):
@@ -66,3 +66,45 @@ def login_user(request):
             return JsonResponse({"error": "Invalid credentials"})
 
     return JsonResponse({"error": "Invalid request"})
+
+@csrf_exempt
+@csrf_exempt
+def create_post(request):
+    if request.method == "POST":
+        try:
+            user = Student.objects.get(username=request.POST.get('username'))
+
+            content = request.POST.get('content')
+            image = request.FILES.get('image')
+
+            Post.objects.create(
+                user=user,
+                content=content,
+                image=image
+            )
+
+            return JsonResponse({"message": "Post created"})
+
+        except Exception as e:
+            return JsonResponse({"error": str(e)})
+        
+def get_posts(request):
+    try:
+        username = request.GET.get("username")
+        user = Student.objects.get(username=username)
+
+        posts = Post.objects.filter(user__college=user.college).order_by("-created_at")
+
+        data = []
+
+        for post in posts:
+            data.append({
+                "username": post.user.username,
+                "content": post.content,
+                "image": post.image.url if post.image else None
+            })
+
+        return JsonResponse(data, safe=False)
+
+    except Exception as e:
+        return JsonResponse({"error": str(e)})

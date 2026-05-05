@@ -25,3 +25,12 @@ class Student(models.Model):
 
     def __str__(self):
         return self.username
+    
+class Post(models.Model):
+    user = models.ForeignKey(Student, on_delete=models.CASCADE)
+    content = models.TextField()
+    image = models.ImageField(upload_to='posts/', null=True, blank=True)  # 🔥 NEW
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.content[:20]
